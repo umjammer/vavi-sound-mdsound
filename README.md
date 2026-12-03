@@ -51,7 +51,7 @@ this is a fork of [MDSound](https://github.com/kuma4649/MDSound)
 | C140 (asicC219)       | C219        | PCM     |   ✅    | mame:A                   | Knuckle_Heads_(Namco_NA-2)/04 Hawk's Dance, Wolf's Howl (VS Fujioka).vgz                                                     |
 | C219                  | C219        | PCM     |   ✅    | mame:B                   | ditto                                                                                                                        |
 | C352                  | C352        | PCM     |   ✅️   |                          | Ridge_Racer_(Namco_System_22)/03 Rare Hero (Sanodigy mix).vgz                                                                |
-| OKIM6258              | OKI65       | PCM     |   ✅️   |                          | Akumajo_Dracula_(Sharp_X68000)/02 Black Mass (Opening).vgz                                                                   |
+| OKIM6258              | OKI65       | PCM     |   ✅️   |                          | x68000mdx/Game/04 Stage 1.vgz (data port fixed in 0.0.32: silent before, now envelope 0.97 vs libvgm)                        |
 | OKIM6295              | OKI69       | PCM     |   ✅    | mame                     | Street_Fighter_II_-_Champion_Edition_(CP_System)/05 Japan (Ryu) I.vgz                                                        |
 | SEGAPCM               | SEGAPCM     | PCM     |   ✅️   |                          | Out_Run_(Arcade)/01 Magical Sound Shower.vgz                                                                                 |
 | K005289               | K005        | PCM     |   ✅️   | mame                     | Galactic_Warriors_(Bubble_System)/04 BGM 1 (Stage 1 Mars).vgz                                                                |

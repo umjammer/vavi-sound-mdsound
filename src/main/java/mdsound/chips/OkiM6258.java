@@ -298,7 +298,7 @@ public class OkiM6258 {
     }
 
     /**
-     * write to the control port of an OKIM6258-compatible chips
+     * write to the data port of an OKIM6258-compatible chips
      */
     public void data_write(/* offs_t offset, */ int data) {
         if (this.dataEmpty >= 0x02) {
@@ -372,7 +372,7 @@ public class OkiM6258 {
                 keyOn = true;
             break;
         case 0x01:
-            write(0x00, data);
+            data_write(data);
             break;
         case 0x02:
             writePan(data);
