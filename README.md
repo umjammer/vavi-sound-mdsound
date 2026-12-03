@@ -74,6 +74,7 @@ this is a fork of [MDSound](https://github.com/kuma4649/MDSound)
 | SN76496               |             | PSG     |   ✅    | nicola                   | ditto                                                                                                                        |
 | AY8910                |             | PSG     |   ✅    | fmgen                    | opllssg_demo_vgm/CS3.vgm                                                                                                     |
 | AY8910 (mame)         |             | PSG     |   ✅    | mame                     | NRTDRV_Demo_Songs_(NEC_PC-8801)/14 Perfume - Electro World.vgz                                                               |
+| AY8930                | AY30        | PSG     |   ✅    | mame (furnace)           | furnace-chipruns Microchip-AY8930.fur via mdplayer (expanded mode, pitch matches furnace)                                    |
 | Ga20                  |             | PSG?    |   ✅    | mame                     | R-Type_Leo_(Irem_M92)/02 Paradise Planet (Area 1).vgz                                                                        |
 | Pokey                 |             | PSG?    |   ✅    | mame                     | Xevious_(Atari_5200)/01 Start ~ Main BGM.vgz                                                                                 |
 | Saa1099               |             | PSG?    |   ✅    | mame                     | Creative_Music_System_Demo_Songs_(IBM_PC_XT_AT)/02 Top of the World (The Carpenters, A Song for You).vgz                     |
