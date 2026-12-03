@@ -63,6 +63,7 @@ this is a fork of [MDSound](https://github.com/kuma4649/MDSound)
 | PWM                   | PWM         | PCM     |   ✅    |                          | Virtua_Fighter_(Sega_32X)/04 Theme of Jacky.vgz                                                                              |
 | MultiPcm              |             | PCM     |   ✅    |                          | Daytona_USA_(Sega_Model_2)/03 The King of Speed.vgz                                                                          |
 | WSwan                 |             | PCM     |   ✅    |                          | Final_Fantasy_(Bandai_WonderSwan_Color)/02 Prelude.vgz                                                                       |
+| VSU                   | VSU         | PCM     |   ✅    | mednafen (libvgm)        | furnace-chipruns Virtual-Boy.fur via mdplayer (envelope 0.9998 and pitch match libvgm)                                       |
 | X1_010                |             | PCM     |   ✅    |                          | Cal.50_Caliber_Fifty_(Seta_1)/02 Area 1.vgz                                                                                  |
 | PPZ8                  | PPZ8        | PCM     |   ✅    | pmd                      | FMPD1/{76THSTAR.OZI, FMPVI_B.PVI}                                                                                            |
 | PPS                   | PPS         | PCM     |   ✅️   | pmd                      | PMD/FC98V13/PPS/BMNOV_P.M                                                                                                    |
