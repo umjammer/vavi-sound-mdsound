@@ -27,9 +27,12 @@ import java.util.Arrays;
  * 10-1a output volume (0x80 = 100%) of the 11 outputs: group 1 2'..16', group 2 2'..16', solo 8', solo 16', noise
  * 1e/1f group 1/2 TA7630 external volume (0-15)
  * 20-23 clock, little endian, applied on 23
+ * 28-2f voice input level (0-127), furnace's: used for a voice whose group control has bit 5 clear
+ * 30-37 voice capacitor, 10 nF a step, furnace's (it defaults to 390 nF, the start option to 1 µF)
  * </pre>
- * The registers from 10 on are not the chip's: they are libvgm's, standing in for the mixer the
- * chip is wired to on a board.
+ * The registers from 10 on are not the chip's: those to 23 are libvgm's, standing in for the mixer
+ * the chip is wired to on a board, those from 28 furnace's, which models its own boards. Bit 5 of a
+ * group control means nothing until a 28-2f is written, as a real chip ignores it.
  * <p>
  * Ported from libvgm's emu/cores/msm5232.c (MAME's, modified by Mao and cam900). It runs at its
  * native rate, the clock over 16.
@@ -91,6 +94,8 @@ public class Msm5232 {
         double arRate, drRate, rrRate;
         int pitch;
         int gf;
+        /** furnace's external envelope: the level comes from {@link #extInput} rather than the capacitor */
+        boolean egExt;
 
         /** the pitch code the voice was last keyed on with, -1 before */
         public int getPitch() { return pitch; }
@@ -125,6 +130,13 @@ public class Msm5232 {
     private final double[] capacitors = new double[CHANNELS];
     private final double[] arTbl = new double[8];
     private final double[] drTbl = new double[16];
+
+    /**
+     * furnace's per voice input level, 0..1, used instead of the envelope while bit 5 of the group
+     * control is clear. only once one is written (registers 0x28..0x2f): a real chip ignores bit 5
+     */
+    private final double[] extInput = new double[CHANNELS];
+    private boolean extInputUsed;
 
     /** TA7630 external volume, 0..15, [0]: group 1, [1]: group 2 */
     private final int[] extVol = new int[2];
@@ -181,6 +193,9 @@ public class Msm5232 {
         Arrays.fill(enOut8, 0);
         Arrays.fill(enOut4, 0);
         Arrays.fill(enOut2, 0);
+
+        java.util.Arrays.fill(extInput, 0);
+        extInputUsed = false;
 
         // TA7630 external volume defaults: max
         extVol[0] = 0x0f;
@@ -255,7 +270,12 @@ public class Msm5232 {
     }
 
     private void egVoicesAdvance() {
-        for (Voice v : voices) {
+        for (int i = 0; i < CHANNELS; i++) {
+            Voice v = voices[i];
+            if (v.egExt) {
+                v.egVol = (int) (extInput[i] * 2048.0);
+                continue;
+            }
             switch (v.egSect) {
                 case 0 -> { // attack, capacitor charge
                     if (v.eg < VMAX) {
@@ -485,6 +505,18 @@ public class Msm5232 {
                         perOutVol[reg & 0x0f] = Math.min(value & 0xff, 0x80);
                 case 0x1e -> extVol[0] = value & 0x0f; // TA7630 external volume, group 1
                 case 0x1f -> extVol[1] = value & 0x0f; // TA7630 external volume, group 2
+                case 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f -> { // furnace: per voice input level, 0..127
+                    extInput[reg & 7] = Math.min(value & 0xff, 127) / 127.0;
+                    if (!extInputUsed) {
+                        extInputUsed = true;
+                        control(0, control1);
+                        control(1, control2);
+                    }
+                }
+                case 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37 -> { // furnace: a voice's capacitor, 10 nF a step
+                    capacitors[reg & 7] = Math.max(1, value & 0xff) * 10e-9;
+                    voices[reg & 7].rrRate = drTbl[0] * capacitors[reg & 7];
+                }
                 case 0x20, 0x21, 0x22 -> clockBuffer[reg & 0x03] = (byte) value;
                 case 0x23 -> {
                     clockBuffer[reg & 0x03] = (byte) value;
@@ -500,6 +532,7 @@ public class Msm5232 {
             if ((value & 0x10) != 0 && v.egSect == 1)
                 v.egSect = 0;
             v.egArm = (value & 0x10) != 0;
+            v.egExt = extInputUsed && (value & 0x20) == 0;
         }
         enOut16[group] = (value & 1) != 0 ? ~0 : 0;
         enOut8[group] = (value & 2) != 0 ? ~0 : 0;

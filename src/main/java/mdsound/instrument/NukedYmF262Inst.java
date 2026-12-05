@@ -49,7 +49,7 @@ public class NukedYmF262Inst extends Instrument.BaseInstrument {
         if ((CHIP_SAMPLING_MODE == 0x01 && rate < CHIP_SAMPLE_RATE) || CHIP_SAMPLING_MODE == 0x02)
             rate = CHIP_SAMPLE_RATE;
 
-        chips[chipId].OPL3_Reset(chip, samplingRate);
+        chips[chipId].OPL3_Reset(chip, samplingRate, clock != 0 ? clock : 49716 * 288);
 
         return rate;
     }

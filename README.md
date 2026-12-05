@@ -51,7 +51,7 @@ this is a fork of [MDSound](https://github.com/kuma4649/MDSound)
 | C140 (asicC219)       | C219        | PCM     |   ✅    | mame:A                   | Knuckle_Heads_(Namco_NA-2)/04 Hawk's Dance, Wolf's Howl (VS Fujioka).vgz                                                     |
 | C219                  | C219        | PCM     |   ✅    | mame:B                   | ditto                                                                                                                        |
 | C352                  | C352        | PCM     |   ✅️   |                          | Ridge_Racer_(Namco_System_22)/03 Rare Hero (Sanodigy mix).vgz                                                                |
-| OKIM6258              | OKI65       | PCM     |   ✅️   |                          | Akumajo_Dracula_(Sharp_X68000)/02 Black Mass (Opening).vgz                                                                   |
+| OKIM6258              | OKI65       | PCM     |   ✅️   |                          | x68000mdx/Game/04 Stage 1.vgz (data port fixed in 0.0.32: silent before, now envelope 0.97 vs libvgm)                        |
 | OKIM6295              | OKI69       | PCM     |   ✅    | mame                     | Street_Fighter_II_-_Champion_Edition_(CP_System)/05 Japan (Ryu) I.vgz                                                        |
 | SEGAPCM               | SEGAPCM     | PCM     |   ✅️   |                          | Out_Run_(Arcade)/01 Magical Sound Shower.vgz                                                                                 |
 | K005289               | K005        | PCM     |   ✅️   | mame                     | Galactic_Warriors_(Bubble_System)/04 BGM 1 (Stage 1 Mars).vgz                                                                |
@@ -63,6 +63,7 @@ this is a fork of [MDSound](https://github.com/kuma4649/MDSound)
 | PWM                   | PWM         | PCM     |   ✅    |                          | Virtua_Fighter_(Sega_32X)/04 Theme of Jacky.vgz                                                                              |
 | MultiPcm              |             | PCM     |   ✅    |                          | Daytona_USA_(Sega_Model_2)/03 The King of Speed.vgz                                                                          |
 | WSwan                 |             | PCM     |   ✅    |                          | Final_Fantasy_(Bandai_WonderSwan_Color)/02 Prelude.vgz                                                                       |
+| VSU                   | VSU         | PCM     |   ✅    | mednafen (libvgm)        | furnace-chipruns Virtual-Boy.fur via mdplayer (envelope 0.9998 and pitch match libvgm)                                       |
 | X1_010                |             | PCM     |   ✅    |                          | Cal.50_Caliber_Fifty_(Seta_1)/02 Area 1.vgz                                                                                  |
 | PPZ8                  | PPZ8        | PCM     |   ✅    | pmd                      | FMPD1/{76THSTAR.OZI, FMPVI_B.PVI}                                                                                            |
 | PPS                   | PPS         | PCM     |   ✅️   | pmd                      | PMD/FC98V13/PPS/BMNOV_P.M                                                                                                    |
@@ -73,6 +74,7 @@ this is a fork of [MDSound](https://github.com/kuma4649/MDSound)
 | SN76496               |             | PSG     |   ✅    | nicola                   | ditto                                                                                                                        |
 | AY8910                |             | PSG     |   ✅    | fmgen                    | opllssg_demo_vgm/CS3.vgm                                                                                                     |
 | AY8910 (mame)         |             | PSG     |   ✅    | mame                     | NRTDRV_Demo_Songs_(NEC_PC-8801)/14 Perfume - Electro World.vgz                                                               |
+| AY8930                | AY30        | PSG     |   ✅    | mame (furnace)           | furnace-chipruns Microchip-AY8930.fur via mdplayer (expanded mode, pitch matches furnace)                                    |
 | Ga20                  |             | PSG?    |   ✅    | mame                     | R-Type_Leo_(Irem_M92)/02 Paradise Planet (Area 1).vgz                                                                        |
 | Pokey                 |             | PSG?    |   ✅    | mame                     | Xevious_(Atari_5200)/01 Start ~ Main BGM.vgz                                                                                 |
 | Saa1099               |             | PSG?    |   ✅    | mame                     | Creative_Music_System_Demo_Songs_(IBM_PC_XT_AT)/02 Top of the World (The Carpenters, A Song for You).vgz                     |

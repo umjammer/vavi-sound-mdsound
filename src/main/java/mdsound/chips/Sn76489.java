@@ -49,8 +49,9 @@ public class Sn76489 {
     private float dClock;
     private int psgStereo;
     private int numClocksForSample;
-    private FeedbackPatterns whiteNoiseFeedback;
-    private SRWidths srWidth;
+    /** the white noise taps, the shift register width (the VGM header's, Sega's VDP by default) */
+    private int whiteNoiseFeedback;
+    private int srWidth;
 
     // Psg registers
 
@@ -138,7 +139,6 @@ public class Sn76489 {
     private static final double RANGE = 512;
 
     /** Initial state of shift register */
-    private static final int NoiseInitialState = 0x8000;
     /** Value below which Psg does not output */
     private static final int PSG_CUTOFF = 0x6;
 
@@ -153,8 +153,19 @@ public class Sn76489 {
     };
 
     private void config(FeedbackPatterns feedback, SRWidths srWidth, int boostNoise) {
-        this.whiteNoiseFeedback = feedback;
-        this.srWidth = srWidth;
+        this.whiteNoiseFeedback = feedback.v;
+        this.srWidth = srWidth.v;
+    }
+
+    /**
+     * the noise as a VGM header gives it (SN76489_Config in VGMPlay): 0 for either keeps the current one.
+     *
+     * @param feedback the white noise taps, 0x0009 Sega's VDP, 0x0003 SN76489
+     * @param srWidth the shift register's width, 16 Sega's, 15 SN76489
+     */
+    public void configNoise(int feedback, int srWidth) {
+        if (feedback != 0) this.whiteNoiseFeedback = feedback;
+        if (srWidth != 0) this.srWidth = srWidth;
     }
 
     private void setPanning(int ch0, int ch1, int ch2, int ch3) {
@@ -245,7 +256,7 @@ public class Sn76489 {
         this.latchedRegister = 0;
 
         // Initialise noise generator
-        this.noiseShiftRegister = NoiseInitialState;
+        this.noiseShiftRegister = 1 << (this.srWidth - 1); // the register's top bit, as MAME's noise_start (0x8000 is Sega's)
 
         // Zero clock
         this.clock = 0;
@@ -412,16 +423,16 @@ logger.log(Level.DEBUG, "N:ch[%d]: muted".formatted(i));
                         switch (this.whiteNoiseFeedback) {
                         // Do some optimised calculations for common (known) feedback values
                         //case 0x0003: // SC-3000, BBC %00000011
-                        case FB_SEGAVDP: // SMS, GG, MD  %00001001
+                        case 0x0009: // SMS, GG, MD  %00001001
                             // If two bits fed back, I can do feedback=(nsr & fb) && (nsr & fb ^ fb)
                             // since that's (one or more bits set) && (not all bits set)
-                            feedback = this.noiseShiftRegister & this.whiteNoiseFeedback.v;
-                            feedback = (feedback > 0) && (((this.noiseShiftRegister & this.whiteNoiseFeedback.v) ^ this.whiteNoiseFeedback.v) > 0) ? 1 : 0;
+                            feedback = this.noiseShiftRegister & this.whiteNoiseFeedback;
+                            feedback = (feedback > 0) && (((this.noiseShiftRegister & this.whiteNoiseFeedback) ^ this.whiteNoiseFeedback) > 0) ? 1 : 0;
                             break;
                         default:
                             // Default handler for all other feedback values
                             // XOR fold bits into the final bit
-                            feedback = this.noiseShiftRegister & this.whiteNoiseFeedback.v;
+                            feedback = this.noiseShiftRegister & this.whiteNoiseFeedback;
                             feedback ^= feedback >> 8;
                             feedback ^= feedback >> 4;
                             feedback ^= feedback >> 2;
@@ -432,7 +443,7 @@ logger.log(Level.DEBUG, "N:ch[%d]: muted".formatted(i));
                     } else // Periodic noise
                         feedback = this.noiseShiftRegister & 1;
 
-                    this.noiseShiftRegister = (this.noiseShiftRegister >> 1) | (feedback << (this.srWidth.v - 1));
+                    this.noiseShiftRegister = (this.noiseShiftRegister >> 1) | (feedback << (this.srWidth - 1));
                 }
             }
         }
@@ -467,7 +478,7 @@ logger.log(Level.TRACE, "psg: %02x, mute: %02x".formatted(data & 0xff, mute)); /
                 this.registers[this.latchedRegister] = 1; // Zero frequency changed to 1 to avoid div/0
             break;
         case 6: // Noise
-            this.noiseShiftRegister = NoiseInitialState; // reset shift register
+            this.noiseShiftRegister = 1 << (this.srWidth - 1); // the register's top bit, as MAME's noise_start (0x8000 is Sega's) // reset shift register
             this.noiseFreq = 0x10 << (this.registers[6] & 0x3); // set noise signal generator frequency
             break;
         }

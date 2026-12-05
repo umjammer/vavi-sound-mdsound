@@ -39,9 +39,16 @@ public class Sn76489Inst extends Instrument.BaseInstrument implements PannableIn
         chips[chipId].reset();
     }
 
+    /**
+     * @param option the VGM header's noise: feedback (0x28), unused (0x29), shift register width (0x2a),
+     *               flags (0x2b), as {@code Integer}s; none: Sega's VDP
+     */
     @Override
     public int start(int chipId, int samplingRate, int clock, Object... option) {
-        return chips[chipId].start(samplingRate, clock);
+        int r = chips[chipId].start(samplingRate, clock);
+        if (option != null && option.length >= 3 && option[0] instanceof Integer fb && option[2] instanceof Integer w)
+            chips[chipId].configNoise(fb, w);
+        return r;
     }
 
     @Override
