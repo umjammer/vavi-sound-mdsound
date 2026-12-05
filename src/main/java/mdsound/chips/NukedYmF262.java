@@ -1234,6 +1234,13 @@ assert chip.slot[ii].channel != null : "slot: " + ii + ", slot: @" + Arrays.hash
     }
 
     public void OPL3_Reset(Chip chip, int sampleRate) {
+        OPL3_Reset(chip, sampleRate, 49716 * 288);
+    }
+
+    /**
+     * @param clock the chip's clock, its native rate is {@code clock / 288} (49716 Hz at 14.318 MHz)
+     */
+    public void OPL3_Reset(Chip chip, int sampleRate, int clock) {
         for (int slotnum = 0; slotnum < 36; slotnum++) {
             Slot slot = chip.slot[slotnum];
             slot.chip = chip;
@@ -1272,7 +1279,7 @@ assert chip.slot[ii].channel != null : "slot: " + ii + ", slot: @" + Arrays.hash
             OPL3_ChannelSetupAlg(channel);
         }
         chip.noise = 1;
-        chip.rateRatio = (int) (((long) sampleRate << RSM_FRAC) / 49716);
+        chip.rateRatio = (int) (((long) sampleRate << RSM_FRAC) / Math.max(1, Math.round(clock / 288.0)));
 logger.log(Level.DEBUG, "rateRatio: " + chip.rateRatio);
         chip.tremoloShift = 4;
         chip.vibShift = 1;
