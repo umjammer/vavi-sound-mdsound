@@ -154,7 +154,7 @@
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- net.sourceforge.javamod / com.github.umjammer -->
       <artifactId>JavaMod</artifactId> <!-- JavaMod / javamod -->
-      <version>3.9.21</version>
+      <version>3.9.22</version>
 <exclusions>
   <exclusion>
     <groupId>com.github.umjammer</groupId>
