@@ -95,7 +95,6 @@ public class RealChip {
                 NSCCI_SOUND_CHIP_INFO info = sc.getSoundChipInfo();
             }
         }
-
     }
 
     public void setLevelDisp(boolean v) {
