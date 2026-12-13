@@ -136,7 +136,7 @@ class AdpcmA {
             int revSampleR = 0;
             for (int i = 0; i < 6; i++) {
                 Channel r = channel[i];
-                if ((key & (1 << i)) != 0 && r.level < 128) {
+                if ((key & (1 << i)) != 0 && (r.level & 0xff) < 128) {
                     //int maskl = (int)(r.panL == 0f ? -1 : 0);
                     //int maskr = (int)(r.panR == 0f ? -1 : 0);
 

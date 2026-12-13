@@ -506,7 +506,7 @@ public class OPNA2 extends Opna.OPNABase {
             visRtmVolume[1] = 0;
             for (int i = 0; i < 6; i++) {
                 Rhythm r = rhythm[i];
-                if ((rhythmKey & (1 << i)) != 0 && r.level < 128) {
+                if ((rhythmKey & (1 << i)) != 0 && (r.level & 0xff) < 128) {
                     int db = Math.clamp(rhythmTl + rhythmTVol + r.level + r.volume, -31, 127);
                     int vol = tlTable[Fmvgen.FM_TLPOS + (db << (Fmvgen.FM_TLBITS - 7))] >> 4;
                     int maskL = -((r.pan >> 1) & 1);

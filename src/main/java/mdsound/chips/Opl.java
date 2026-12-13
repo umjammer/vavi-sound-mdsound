@@ -535,7 +535,7 @@ public class Opl {
             case 0x09: // DELTA-N L (ADPCM Playback Prescaler)
             case 0x0a: // DELTA-N H
                 this.delta = (this.reg[0xa] & 0xff) * 0x0100 | (this.reg[0x9] & 0xff);
-                this.step = (int) ((this.delta /* * (1 << (YM_DELTAT_SHIFT - 16)) */) * (this.freqVase));
+                this.step = (int) ((this.delta /* * (1 << (YM_DELTAT_SHIFT - 16)) */) * this.freqVase);
 //logger.log(Level.TRACE, "deltaT deltan:09=%2x 0a=%2x".formatted(this.reg[0x9], this.reg[0xa]);
                 break;
             case 0x0b: { // Output level control (volume, linear)
@@ -730,9 +730,7 @@ public class Opl {
                     this.adpcmD = (this.adpcmD * ymDeltaTDecodeTableB2[data]) / 64;
                     this.adpcmD = limit(this.adpcmD, DELTA_MAX, DELTA_MIN);
 
-
                 } while ((--step) != 0);
-
             }
 
             // ElSemi: Fix interpolator.
@@ -1905,7 +1903,7 @@ public class Opl {
         }
     }
 
-    /**
+    /*
      * generic table initialize
      */
     static {

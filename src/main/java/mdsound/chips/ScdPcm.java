@@ -257,7 +257,7 @@ public class ScdPcm {
                     // test for loop signal
                     if ((this.ram[addr] & 0xff) == 0xff) {
                         ch.addr = (addr = ch.loopAddr) << STEP_SHIFT;
-                        if (this.ram[addr] == 0xff)
+                        if ((this.ram[addr] & 0xff) == 0xff)
                             break;
                         else
                             j--;
@@ -278,7 +278,7 @@ public class ScdPcm {
 
                         // update address register
                         int k = addr + 1;
-                        ch.addr = (ch.addr + ch.step) & 0x7FFFFFF;
+                        ch.addr = (ch.addr + ch.step) & 0x7ff_ffff;
                         addr = ch.addr >> STEP_SHIFT;
 
                         for (; k < addr; k++) {
