@@ -397,9 +397,9 @@ public class NpNesFds {
         case 0x88: // $4088 mod table write
             if (this.modHalt) {
                 // writes to current playback position (there is no direct way to set phase)
-                this.wave[TG.TMOD.ordinal()][(this.phase[TG.TMOD.ordinal()] >> 16) & 0x3f] = val & 0x7f;
+                this.wave[TG.TMOD.ordinal()][(this.phase[TG.TMOD.ordinal()] >> 16) & 0x3f] = val & 0x07; // 3 bit, indexes the 8 step bias table
                 this.phase[TG.TMOD.ordinal()] = (this.phase[TG.TMOD.ordinal()] + 0x01_0000) & 0x3f_ffff;
-                this.wave[TG.TMOD.ordinal()][(this.phase[TG.TMOD.ordinal()] >> 16) & 0x3f] = val & 0x7f;
+                this.wave[TG.TMOD.ordinal()][(this.phase[TG.TMOD.ordinal()] >> 16) & 0x3f] = val & 0x07; // 3 bit, indexes the 8 step bias table
                 this.phase[TG.TMOD.ordinal()] = (this.phase[TG.TMOD.ordinal()] + 0x01_0000) & 0x3f_ffff;
                 this.modWritePos = this.phase[TG.TMOD.ordinal()] >> 16; // used by OPT_4085_RESET
             }
